@@ -234,6 +234,7 @@ function startHTML() {
     <div class="chips" role="group" aria-label="Session length"><button data-mode="short" aria-pressed="${MODE === "short"}">Short</button><button data-mode="full" aria-pressed="${MODE === "full"}">Full</button></div>
     <p class="meta" style="margin:0">${totalSets(slots)} sets${MODE === "short" ? " · the short version" + (nExtra ? `, with ${nExtra} extra exercise${nExtra > 1 ? "s" : ""} you can add during the session` : "") : " · the full version"}</p>
     <ol class="plan">${slots.map(sl => { const e = ex(sl.ex); return `<li><span class="pp">${esc(sl.pair)}</span><span>${esc(e ? e.name : sl.slot)}</span><span class="meta">${sl.sets}×${sl.min === sl.max ? sl.min : sl.min + "–" + sl.max}${e && e.track === "Time" ? "s" : ""}</span></li>` }).join("")}</ol>
+    ${/^Lower/.test(r) && addons().includes("Handstand") ? `<button class="btn ghost wide" data-addon="Handstand" style="margin:6px 0">Handstand first (${slotsFor("Handstand", MODE, false).length} exercises, before you lift)</button>` : ""}
     <button class="btn red wide" id="startPlan" data-r="${esc(r)}">Start ${esc(r)}</button>`;
     const A = addons();
     if (A.length) h += `<h3 style="font:800 22px/1.1 'Barlow Condensed';margin:26px 0 2px">Add-on sessions</h3><p class="meta" style="margin:0 0 8px">Short extras you can do on any day, before or after your main session. Each one is logged as its own session.</p>
